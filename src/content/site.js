@@ -66,7 +66,7 @@ export const robustSteering = {
   year: '2027',
   status: 'Accepted',
   venue: 'ICLR',
-  venueLogo: '/assets/logos/iclr.svg',
+  venueLogo: '/assets/logos/iclr-full.png',
   authors: ['Kasra Fallah', 'Rudramani Singha', 'Hannah Ghanei', 'Paul Sajda', 'James Anderson', 'Erfan Zabeh'],
   equalContribution: ['Kasra Fallah', 'Rudramani Singha'],
   reference: 'design/references/papers/llm-robust-stimulation.pdf',
