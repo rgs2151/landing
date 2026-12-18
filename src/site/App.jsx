@@ -61,7 +61,7 @@ function Index({ id, title, items }) {
   return <section className="work-index" id={id} aria-labelledby={id + '-title'}>
     <h2 id={id + '-title'}>{title}</h2>
     {items.map((work, index) => <article key={work.id} className="work" aria-labelledby={`entry-${work.id}`}>
-      {index > 0 && <SectionBreak />}
+      {id === 'research' && index > 0 && <SectionBreak />}
       <header>
         {id === 'research' && <div className="venue">
           {work.venueLogo && <img className="venue-logo" src={work.venueLogo} alt={work.venue} />}

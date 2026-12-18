@@ -124,6 +124,7 @@
   height: auto;
   margin: 44px auto 48px;
 }
+#packages .work + .work { padding-top: 118px; }
 .work h3 { font: 490 36px/1.12 var(--display); margin: 23px 0 14px; text-wrap: pretty; }
 .work h3 a { font: inherit; text-decoration: none; }
 .work h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
@@ -222,6 +223,7 @@
   .work-index h2 { font-size: 31px; margin-bottom: 30px; }
   .work-index + .work-index { margin-top: 56px; }
   .section-break { width: 56px; margin-block: 28px 32px; }
+  #packages .work + .work { padding-top: 80px; }
   .work h3 { font-size: 27px; overflow-wrap: anywhere; margin: 18px 0 10px; }
   .work-plate[data-work] { width: 100%; float: none; margin: 0 auto 18px; }
   .work-plate[data-work="pylba"] { max-width: 260px; }
