@@ -102,7 +102,8 @@
 .journal .venue-logo, .journal .pb-project-links a:first-child .venue-logo {
   width: 128px; height: auto; object-fit: contain;
 }
-.journal .venue-logo[alt="NeurIPS"], .journal .pb-project-links a:first-child .venue-logo[alt="NeurIPS"] { width: 108px; }
+.journal .venue-logo[alt="ICLR"], .journal .pb-project-links a:first-child .venue-logo[alt="ICLR"] { width: 168px; }
+.journal .venue-logo[alt="NeurIPS"], .journal .pb-project-links a:first-child .venue-logo[alt="NeurIPS"] { width: min(288px, 68vw); }
 .venue time { font-size: 17px; font-weight: 500; color: #625b54; font-variant-numeric: tabular-nums; }
 .byline { margin: 0; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
 .byline-self { color: var(--pb-accent); font-weight: 700; white-space: nowrap; }
@@ -195,7 +196,6 @@
   .work-plate[data-work] { width: 100%; float: none; margin: 0 auto 18px; }
   .work-plate[data-work="pylba"] { max-width: 260px; }
   .journal .venue-logo { width: 108px; }
-  .journal .venue-logo[alt="NeurIPS"] { width: 96px; }
   .journal-reading { margin-top: 10px; }
   .reading-actions { margin-bottom: 24px; }
   .journal-reading h2 { font-size: 32px; overflow-wrap: anywhere; }

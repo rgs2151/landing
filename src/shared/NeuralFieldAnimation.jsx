@@ -1,14 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
-import * as THREE from 'three';
-import { Line2 } from 'three/addons/lines/Line2.js';
-import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
-import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
-import { loadNeuralFieldModel, advanceFrame, traceRanges, PLAYBACK_SPEED, SIGNAL_WINDOW, SIGNAL_HEIGHT, waveformPath } from './neuralFieldModel';
+import monkey from './monkey-manifold.json';
+import { loadNeuralFieldModel, advanceFrame, PLAYBACK_SPEED, SIGNAL_WINDOW, SIGNAL_HEIGHT, waveformPath } from './neuralFieldModel';
 import './neural-field-animation.css';
 
 const ACCENT = '#8b1e1e';
-const MANIFOLD_STROKE_WIDTH = 2;
 const VIEWBOXES = {
   full: '0 50 1000 480',
   signal: '8 220 250 165',
@@ -28,98 +24,22 @@ export function NeuralFieldManifold(props) {
   return <NeuralFieldAnimation {...props} part="manifold" />;
 }
 
-function createManifold(host, model, strokeWidth, capture = false, pixelRatio = Math.min(window.devicePixelRatio, 2)) {
-  const LAG = model.lag;
-  const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 30);
-  camera.position.set(3.2, 3.1, 4.9).multiplyScalar(1.2);
-  camera.lookAt(0, 0, 0);
-  camera.updateMatrixWorld();
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: capture });
-  } catch {
-    // Keep the scientific view usable when WebGL is disabled.
-    const canvas = document.createElement('canvas');
-    host.append(canvas);
-    const context = canvas.getContext('2d');
-    const projected = new THREE.Vector3();
-    return {
-      resize(width, height) {
-        canvas.width = width * 2; canvas.height = height * 2;
-        camera.aspect = width / height; camera.updateProjectionMatrix();
-      },
-      draw(frame) {
-        const { width, height } = canvas;
-        context.clearRect(0, 0, width, height);
-        context.strokeStyle = ACCENT;
-        context.lineWidth = 1.6 * strokeWidth;
-        context.beginPath();
-        for (const { start, count } of traceRanges(frame, model.signal.length, LAG)) {
-          for (let i = start; i < start + count; i++) {
-            projected.fromArray(model.points, i * 3).project(camera);
-            const px = (projected.x + 1) * width / 2;
-            const py = (1 - projected.y) * height / 2;
-            if (i === start) context.moveTo(px, py);
-            else context.lineTo(px, py);
-          }
-        }
-        context.stroke();
-      },
-      dispose() { canvas.remove(); },
-    };
-  }
-  renderer.setPixelRatio(pixelRatio);
-  renderer.setClearColor(0xffffff, 0);
-  host.append(renderer.domElement);
-  const scene = new THREE.Scene();
-  const position = new THREE.BufferAttribute(model.points, 3);
-  const thick = strokeWidth > 1;
-  const geometries = thick ? [new LineGeometry(), new LineGeometry()] : [new THREE.BufferGeometry(), new THREE.BufferGeometry()];
-  const options = { color: ACCENT, transparent: true, opacity: 0.78 };
-  const material = thick ? new LineMaterial({ ...options, linewidth: strokeWidth }) : new THREE.LineBasicMaterial(options);
-  geometries.forEach(geometry => {
-    if (thick) geometry.setPositions(model.points);
-    else geometry.setAttribute('position', position);
-    scene.add(thick ? new Line2(geometry, material) : new THREE.Line(geometry, material));
-  });
-  const segments = thick ? geometries[0].attributes.instanceStart.data.array.slice() : null;
-  const pointGeometry = new THREE.SphereGeometry(0.065, 12, 8);
-  const pointMaterial = new THREE.MeshBasicMaterial({ color: 0x191919 });
-  const point = new THREE.Mesh(pointGeometry, pointMaterial);
-  scene.add(point);
-  const grid = new THREE.GridHelper(4.4, 8, 0xcccccc, 0xe0e0e0);
-  grid.position.y = -1.85;
-  scene.add(grid);
-  return {
-    resize(width, height) {
-      renderer.setSize(width, height);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-    },
-    draw(frame) {
-      const ranges = traceRanges(frame, model.signal.length, LAG);
-      geometries.forEach((geometry, index) => {
-        const range = ranges[index];
-        if (thick) {
-          // Reuse the GPU buffers; only upload the visible history's segments.
-          const count = Math.max(0, (range?.count || 0) - 1);
-          const buffer = geometry.attributes.instanceStart.data;
-          buffer.array.set(segments.subarray((range?.start || 0) * 6, ((range?.start || 0) + count) * 6));
-          buffer.needsUpdate = true;
-          geometry.instanceCount = count;
-        } else geometry.setDrawRange(range?.start || 0, range?.count || 0);
-      });
-      point.visible = frame >= 2 * LAG;
-      point.position.fromArray(model.points, frame * 3);
-      renderer.render(scene, camera);
-    },
-    dispose() {
-      geometries.forEach(geometry => geometry.dispose());
-      material.dispose(); pointGeometry.dispose(); pointMaterial.dispose();
-      grid.geometry.dispose(); grid.material.dispose(); renderer.dispose();
-      renderer.forceContextLoss(); renderer.domElement.remove();
-    },
-  };
+// Lossless compression of the 361 discrete paths from the monkey-manifold
+// group in public/assets/projects/neural-field-manifold/monkey.svg (CC BY-SA 4.0).
+// Each frame is a sliding window; never connect across the recording boundary.
+const recording = monkey.points.map((point, i) => (i ? 'L' : 'M') + point);
+const loop = recording.concat(recording);
+function drawManifold(path, dot, ms) {
+  const index = Math.floor((ms % 12000) / 12000 * monkey.heads.length);
+  if (path.dataset.frame === String(index)) return;
+  const end = monkey.heads[index] + recording.length;
+  const trace = loop.slice(end - 499, end + 1);
+  trace[0] = 'M' + trace[0].slice(1);
+  path.setAttribute('d', trace.join(' '));
+  path.dataset.frame = String(index);
+  const [x, y] = monkey.points[monkey.heads[index]].split(',');
+  dot.setAttribute('cx', x);
+  dot.setAttribute('cy', y);
 }
 
 export default function NeuralFieldAnimation(props) {
@@ -139,13 +59,13 @@ export default function NeuralFieldAnimation(props) {
   return <RecordedNeuralFieldAnimation {...props} model={model} />;
 }
 
-function RecordedNeuralFieldAnimation({ compact = false, active = true, part = 'full', model, snapshotRef, maxFps, elapsedMs, exportPixelRatio }) {
+function RecordedNeuralFieldAnimation({ compact = false, active = true, part = 'full', model, snapshotRef, maxFps, elapsedMs }) {
   const full = part === 'full';
-  const strokeWidth = part === 'manifold' ? 1.5 : MANIFOLD_STROKE_WIDTH;
   const LAG = model.lag;
   const id = useId().replaceAll(':', '');
   const root = useRef(null);
-  const host = useRef(null);
+  const trace = useRef(null);
+  const dot = useRef(null);
   const waveform = useRef(null);
   const lagPoints = useRef([]);
   const temporalPoint = useRef(null);
@@ -154,7 +74,7 @@ function RecordedNeuralFieldAnimation({ compact = false, active = true, part = '
   const exporting = elapsedMs !== undefined;
 
   useEffect(() => {
-    const manifold = host.current ? createManifold(host.current, model, strokeWidth, exporting, exporting ? exportPixelRatio : undefined) : null;
+    let manifoldMs = 0;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const initialFrame = Math.floor(model.signal.length / 2);
     let frame = initialFrame;
@@ -180,11 +100,13 @@ function RecordedNeuralFieldAnimation({ compact = false, active = true, part = '
         temporalPoint.current.setAttribute('cy', 446 - model.signal[frame - 2 * LAG] * 14);
       }
       root.current.dataset.frame = String(frame);
-      manifold?.draw(frame);
+      if (trace.current) drawManifold(trace.current, dot.current, manifoldMs);
     }
     function tick(now) {
       if (!root.current) return;
-      if (last) remainder += Math.min(now - last, 100) * model.sampleRate * PLAYBACK_SPEED / 1000;
+      const delta = last ? Math.min(now - last, 100) : 0;
+      manifoldMs += delta;
+      remainder += delta * model.sampleRate * PLAYBACK_SPEED / 1000;
       last = now;
       const steps = Math.floor(remainder);
       if (steps) {
@@ -204,18 +126,12 @@ function RecordedNeuralFieldAnimation({ compact = false, active = true, part = '
     }
     controller.current = {
       setPlaying(value) { playing = value; sync(); },
-      replay() { frame = initialFrame; remainder = 0; draw(); },
+      replay() { manifoldMs = 0; frame = initialFrame; remainder = 0; draw(); },
       allowMotion() { motionAllowed = true; sync(); },
-      seek(ms) { frame = advanceFrame(initialFrame, Math.floor(ms * model.sampleRate * PLAYBACK_SPEED / 1000), model.signal.length, 2 * LAG); draw(); },
+      seek(ms) { manifoldMs = ms; frame = advanceFrame(initialFrame, Math.floor(ms * model.sampleRate * PLAYBACK_SPEED / 1000), model.signal.length, 2 * LAG); draw(); },
     };
     // A compact placement can paint its current frame once before freezing it.
     if (snapshotRef) snapshotRef.current = draw;
-    const resize = new ResizeObserver(([entry]) => {
-      if (!root.current) return;
-      const { width, height } = entry.contentRect;
-      if (width && height && manifold) { manifold.resize(width, height); draw(); }
-    });
-    if (host.current) resize.observe(host.current);
     const intersection = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
     intersection.observe(root.current);
     const onMotion = () => { motionAllowed = !reducedMotion.matches; sync(); };
@@ -223,13 +139,13 @@ function RecordedNeuralFieldAnimation({ compact = false, active = true, part = '
     document.addEventListener('visibilitychange', sync);
     draw();
     return () => {
-      cancelAnimationFrame(raf); resize.disconnect(); intersection.disconnect();
+      cancelAnimationFrame(raf); intersection.disconnect();
       reducedMotion.removeEventListener('change', onMotion);
       document.removeEventListener('visibilitychange', sync);
-      manifold?.dispose(); controller.current = null;
+      controller.current = null;
       if (snapshotRef) snapshotRef.current = null;
     };
-  }, [model, LAG, part, snapshotRef, maxFps, exporting, exportPixelRatio, strokeWidth]);
+  }, [model, LAG, part, snapshotRef, maxFps, exporting]);
 
   useEffect(() => { controller.current?.setPlaying(active && !paused && !exporting); }, [active, paused, exporting]);
   useEffect(() => { if (exporting) controller.current?.seek(elapsedMs); }, [elapsedMs, exporting]);
@@ -238,7 +154,7 @@ function RecordedNeuralFieldAnimation({ compact = false, active = true, part = '
     <div className="nf-diagram">
       <svg viewBox={VIEWBOXES[part]} role="img" aria-labelledby={`${id}-title ${id}-desc`}>
         <title id={`${id}-title`}>Recorded mouse LFP and lag embedding</title>
-        <desc id={`${id}-desc`}>Five seconds of recorded mouse hippocampal LFP, using the tutorial's processed samples at 500 Hz and a lag of 10 samples. The upper path shows the hidden dynamical process. The lower path reconstructs state from time delays; the trajectory plots the signal and its two lagged observations directly.</desc>
+        <desc id={`${id}-desc`}>Five seconds of recorded mouse hippocampal LFP, using the tutorial's processed samples at 500 Hz and a lag of 10 samples. The upper path shows the hidden dynamical process. The lower path reconstructs state from time delays; the trajectory illustrates a separate recorded monkey LFP.</desc>
         <defs>
           <marker id={`${id}-arrow`} markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L6,3 L0,6" fill="context-stroke" /></marker>
         </defs>
@@ -296,9 +212,16 @@ function RecordedNeuralFieldAnimation({ compact = false, active = true, part = '
         <path d="M713,426 L791,342" className="nf-arrow nf-red" markerEnd={`url(#${id}-arrow)`} />
         <text x="874" y="161" textAnchor="middle" className="nf-label">Formulation of manifold<tspan x="874" dy="24">properties</tspan></text>
         </>}
-        {(full || part === 'manifold') && <text x="874" y="392" textAnchor="middle" className="nf-caption">x(t), x(t − τ), x(t − 2τ)</text>}
+        {(full || part === 'manifold') && <>
+          <svg className="nf-manifold" x="760" y="198" width="230" height="180" viewBox="236 119 208 212">
+            <title>Recorded monkey LFP manifold</title>
+            <metadata>Trajectory from NeuralFieldManifold, monkey panel, adapted for inline SVG playback. https://github.com/erfanzabeh/NeuralFieldManifold/blob/main/docs/_static/branding/monkey-mice-paired.svg | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/</metadata>
+            <path ref={trace} fill="none" stroke="#a52b32" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <circle ref={dot} r="3" fill="#a52b32" />
+          </svg>
+          <text x="874" y="392" textAnchor="middle" className="nf-caption">x(t), x(t − τ), x(t − 2τ)</text>
+        </>}
       </svg>
-      {(full || part === 'manifold') && <div className="nf-manifold" ref={host} data-stroke-width={strokeWidth} aria-hidden="true" />}
     </div>
     {!compact && <div className="nf-controls">
       <button type="button" onClick={() => { controller.current?.allowMotion(); setPaused(value => !value); }} aria-label={paused ? 'Play neural field animation' : 'Pause neural field animation'} title={paused ? 'Play' : 'Pause'}>{paused ? <Play size={17} /> : <Pause size={17} />}</button>

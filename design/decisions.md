@@ -100,16 +100,18 @@ non-interactive; its full project view provides the controls.
 
 ## Frozen NeuralFieldManifold Asset
 
-The asset is frozen after the final vertical-margin crop and inset-controls
-adjustment. Do not redesign, reword, retime or regenerate it unless the user
-explicitly requests reopening it.
+The redesign replaces only the former WebGL torus with an inline SVG trajectory.
+Both pages share this figure. Keep the rest of the diagram frozen.
 
 - Preserve the figure, labels, emoji, arrows, fonts, colors and geometry.
 - Preserve the recorded mouse LFP data, lag, eighth-speed playback, midpoint
-  start and continuous history.
+  start and continuous history for the waveform and lag points.
+- The torus illustrates a separate monkey recording. Keep its 12-second loop,
+  SVG rendering and shared pause/replay. `src/shared/monkey-manifold.json`
+  stores the unique coordinates and frame endpoints from
+  `public/assets/projects/neural-field-manifold/monkey.svg`.
 - Presentation uses SVG viewBox `0 50 1000 480` and aspect ratio `1000 / 480`.
-  This trims whitespace without stretching or rearranging the figure. The
-  overlaid manifold retains its original position and size in SVG coordinates.
+  This trims whitespace without stretching or rearranging the figure.
 - Reuse the shared asset across prototypes rather than making independent copies.
 
 Implementation: `src/shared/NeuralFieldAnimation.jsx`,
@@ -119,7 +121,7 @@ Implementation: `src/shared/NeuralFieldAnimation.jsx`,
 
 ## NeuralFieldManifold Fragments
 
-The standalone manifold fragment was explicitly reopened for F's sharpness fix:
+Historical F export only: the standalone manifold was reopened for a sharpness fix:
 its trajectory stroke is 1.5 instead of 2. The full schematic retains stroke 2.
 Its video is exported at 960px width, using a 4x WebGL drawing buffer before
 rasterization and VP9 CRF 10. Do not upscale a low-resolution WebGL canvas to

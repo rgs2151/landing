@@ -81,7 +81,7 @@ export const neuralFieldManifold = {
   year: '2026',
   status: 'Accepted',
   venue: 'NeurIPS',
-  venueLogo: '/assets/logos/neurips-symbol.svg',
+  venueLogo: '/assets/logos/neurips.svg',
   authors: ['Kasra Fallah', 'Haoyu Novak Chen', 'Rudramani Singha', 'Eunji Kong', 'Gergely Turi', 'Attila Losonczy', 'Erfan Zabeh'],
   equalContribution: ['Kasra Fallah', 'Haoyu Novak Chen', 'Rudramani Singha'],
   reference: 'design/references/papers/neural-field-manifold.pdf',
