@@ -1,5 +1,5 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, ArrowUp, ArrowUpRight, ZoomIn, ZoomOut } from 'lucide-react';
 import { pylba } from '../content/pylba';
 import { neuraljaxlib, neuraljaxlibRevision } from '../content/neuraljaxlib';
 import { biography as person, projects } from '../content/site';
@@ -130,15 +130,10 @@ export default function App() {
     previousProject.current = current;
   }, [hash, current]);
   return <div className="site journal" id="about">
-    {current ? <Masthead /> : <div className="landing">
-      <Masthead />
-      <Introduction />
-      <a className="scroll-down" href="#research" aria-label="Scroll to Research Publications" title="Research Publications">
-        <ArrowDown size={26} strokeWidth={1.6} />
-      </a>
-    </div>}
+    <Masthead />
     <main>
       {current ? <Reading key={current.id} work={current} /> : <>
+        <Introduction />
         <Index id="research" title="Research Publications" items={projects} />
         {showTools && <Index id="packages" title="Tools & Packages" items={previewTools} />}
       </>}
