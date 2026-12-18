@@ -66,6 +66,9 @@
   padding: 33px 0 40px;
   grid-template-columns: 49% 51%;
 }
+@media (min-width: 741px) {
+  .introduction { align-self: center; min-height: 496px; }
+}
 .intro-text { grid-area: 1/1; position: relative; }
 .intro-text h1 {
   margin: 0 0 18px -.035em;
@@ -188,6 +191,7 @@
 @keyframes paper-in { from { transform: translateX(18px); opacity: 0; } }
 
 @media (min-width: 1350px) {
+  .introduction { min-height: 540px; }
   .intro-text h1 { font-size: 112px; }
   .intro-text p { font-size: 18px; max-width: 545px; }
 }
@@ -196,11 +200,13 @@
   .contacts a { font-size: 14px; }
 }
 @media (max-width: 1220px) {
+  .introduction { min-height: 500px; }
   .intro-text h1 { font-size: 85px; }
   .intro-text p { max-width: 90%; }
   .work h3 { font-size: 32px; }
 }
 @media (max-width: 1020px) {
+  .introduction { min-height: 440px; }
   .intro-text h1 { font-size: 74px; }
   .intro-text p { font-size: 16px; }
   .neural-print { width: 56%; }
@@ -231,7 +237,7 @@
   .masthead nav a { font-size: 14px; }
   .introduction { display: flex; flex-direction: column; padding: 6px 0 20px; align-items: stretch; justify-content: center; }
   .neural-print { position: relative; inset: auto; width: 100%; height: min(60vw,325px); margin-bottom: 18px; }
-  .school { flex: 1 0 120px; height: auto; }
+  .school { flex: 1 0 120px; height: auto; max-height: min(60vw,325px); }
   .school canvas { position: absolute; inset: 0; }
   .neural-print .pb-media-controls { right: 0; bottom: 0; }
   .intro-text h1 { font-size: 74px; margin-bottom: 15px; }
@@ -277,7 +283,7 @@
 }
 @media (min-width: 1021px) and (max-height: 800px) {
   .masthead { padding-block: 14px; }
-  .introduction { padding: 16px 0 22px; }
+  .introduction { min-height: 435px; padding: 16px 0 22px; }
   .intro-text h1 { font-size: 84px; }
   .intro-text p { font-size: 16px; }
   .contacts { margin-top: 10px; }
