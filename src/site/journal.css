@@ -83,10 +83,6 @@
   pointer-events: none;
 }
 .neural-print .pb-media-controls { right: 10px; bottom: 8px; background: var(--paper); }
-.work-index, .journal footer { width: min(100%, 1080px); margin-inline: auto; }
-@media (min-width: 1021px) {
-  .work-index, .journal footer { width: min(90%, 1080px); }
-}
 .work-index { padding-top: 24px; scroll-margin-top: 10px; }
 .work-index + .work-index { margin-top: 46px; }
 .work-index h2 {

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useState } from 'react';
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUp, ArrowUpRight, ZoomIn, ZoomOut } from 'lucide-react';
 import { pylba } from '../content/pylba';
 import { neuraljaxlib, neuraljaxlibRevision } from '../content/neuraljaxlib';
@@ -90,6 +90,7 @@ function Reading({ work }) {
 export default function App() {
   const [hash, setHash] = useState(location.hash);
   const current = works.find(work => '#' + work.id === hash);
+  const previousProject = useRef(null);
   useLayoutEffect(() => {
     const change = () => setHash(location.hash);
     window.addEventListener('hashchange', change);
@@ -101,8 +102,11 @@ export default function App() {
     } else if (hash) {
       const target = document.getElementById(hash.slice(1));
       target?.scrollIntoView({block:hash.startsWith('#entry-') ? 'center' : 'start'});
-      if (hash.startsWith('#entry-')) target?.focus({preventScroll:true});
+      if (previousProject.current && hash === '#entry-' + previousProject.current.id) {
+        target?.focus({preventScroll:true});
+      }
     }
+    previousProject.current = current;
   }, [hash, current]);
   return <div className="site journal" id="about">
     <Masthead />
