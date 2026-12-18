@@ -11,6 +11,7 @@ const previous = ['original', 'field', 'fold'].includes(new URLSearchParams(loca
 const Splash = lazy(() => previous ? import('./WorkPreview') : import('./School'));
 const Project = lazy(() => import('./JournalProject'));
 const Figure = lazy(() => import('./JournalProject').then(module => ({ default: module.ProjectFigure })));
+const showTools = false;
 const previewTools = [
   { ...neuraljaxlib, blurb: neuraljaxlibRevision.abstract },
   pylba,
@@ -23,7 +24,7 @@ function Masthead() {
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#research">Research</a>
-      <a href="#packages">Tools &amp; Packages</a>
+      {showTools && <a href="#packages">Tools &amp; Packages</a>}
     </nav>
   </header>;
 }
@@ -90,10 +91,13 @@ function Index({ id, title, items }) {
 
 function Reading({ work }) {
   const [zoom, setZoom] = useState(false);
+  const unlisted = !showTools && previewTools.includes(work);
   const label = zoom ? 'Fit figures to screen' : 'Enlarge figures';
   return <div className="journal-reading" data-zoom={zoom}>
     <div className="reading-actions">
-      <a href={`#entry-${work.id}`}><ArrowLeft size={18} />{work.venue ? 'Research Publications' : 'Tools & Packages'}</a>
+      <a href={unlisted ? '#about' : `#entry-${work.id}`}>
+        <ArrowLeft size={18} />{unlisted ? 'Home' : work.venue ? 'Research Publications' : 'Tools & Packages'}
+      </a>
       {work.id !== 'pylba' && <button title={label} aria-label={label} aria-pressed={zoom} onClick={() => setZoom(!zoom)}>
         {zoom ? <ZoomOut /> : <ZoomIn />}
       </button>}
@@ -136,7 +140,7 @@ export default function App() {
     <main>
       {current ? <Reading key={current.id} work={current} /> : <>
         <Index id="research" title="Research Publications" items={projects} />
-        <Index id="packages" title="Tools & Packages" items={previewTools} />
+        {showTools && <Index id="packages" title="Tools & Packages" items={previewTools} />}
       </>}
     </main>
     <footer>&copy; 2026 {person.name}<a href="#about" aria-label="Back to home" title="Back to home"><ArrowUp size={20} /></a></footer>
