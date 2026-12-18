@@ -118,6 +118,22 @@
   margin: 0 0 42px;
   font: 460 44px/1.1 var(--display);
 }
+#research-title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: max(50%, 260px);
+  max-width: 100%;
+  color: var(--pb-accent);
+  font: 500 16px/1.4 var(--font-body);
+}
+#research-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: .35;
+}
 .section-break {
   display: block;
   width: 72px;
