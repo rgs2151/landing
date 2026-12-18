@@ -75,9 +75,9 @@ export const robustSteering = {
 
 export const neuralFieldManifold = {
   id: 'neural-field-manifold',
-  title: 'NeuralFieldManifold: Reconstruction of LFP manifold with Lag Embedding',
-  url: 'https://erfanzabeh.github.io/NeuralFieldManifold/',
-  code: 'https://github.com/erfanzabeh/NeuralFieldManifold',
+  title: 'NeuralFieldManifold: Uncovering the Manifold Geometry of Local Field Potentials',
+  url: 'https://zabehlab.github.io/NeuralFieldManifold/',
+  code: 'https://github.com/ZabehLab/NeuralFieldManifold',
   year: '2026',
   status: 'Accepted',
   venue: 'NeurIPS',
