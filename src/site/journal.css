@@ -83,6 +83,10 @@
   pointer-events: none;
 }
 .neural-print .pb-media-controls { right: 10px; bottom: 8px; background: var(--paper); }
+.work-index, .journal footer { width: min(100%, 1080px); margin-inline: auto; }
+@media (min-width: 1021px) {
+  .work-index, .journal footer { width: min(90%, 1080px); }
+}
 .work-index { padding-top: 24px; scroll-margin-top: 10px; }
 .work-index + .work-index { margin-top: 46px; }
 .work-index h2 {
@@ -102,20 +106,21 @@
 .journal .venue-logo, .journal .pb-project-links a:first-child .venue-logo {
   width: 128px; height: auto; object-fit: contain;
 }
-.journal .venue-logo[alt="NeurIPS"], .journal .pb-project-links a:first-child .venue-logo[alt="NeurIPS"] { width: 144px; }
+.journal .venue-logo[alt="NeurIPS"], .journal .pb-project-links a:first-child .venue-logo[alt="NeurIPS"] { width: 108px; }
 .venue time { font-size: 17px; font-weight: 500; color: #625b54; font-variant-numeric: tabular-nums; }
 .byline { margin: 0; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
 .byline-self { color: var(--pb-accent); font-weight: 700; white-space: nowrap; }
 .byline sup { line-height: 0; }
 .work small { display: block; margin-top: 6px; color: #625b54; }
 .work-description { display: flow-root; margin-top: 24px; }
-.work-description > p { font-size: 17px; line-height: 1.62; margin: 0; }
+.work-description > p { font-size: 17px; line-height: 1.62; margin: 0; text-align: justify; hyphens: auto; }
 .work-plate {
   float: left;
   width: 50%;
   margin: 0 32px 10px 0;
   mix-blend-mode: multiply;
 }
+.work-plate[data-side="right"] { float: right; margin-inline: 32px 0; }
 .work-plate[data-work="pylba"] { width: min(30%, 260px); }
 .work-plate[data-work="neuraljaxlib"] { width: 58%; }
 .work-plate[data-work="cooperation"] { width: 56%; }
@@ -194,7 +199,7 @@
   .work-plate[data-work] { width: 100%; float: none; margin: 0 auto 18px; }
   .work-plate[data-work="pylba"] { max-width: 260px; }
   .journal .venue-logo { width: 108px; }
-  .journal .venue-logo[alt="NeurIPS"] { width: 134px; }
+  .journal .venue-logo[alt="NeurIPS"] { width: 96px; }
   .journal-reading { margin-top: 10px; }
   .reading-actions { margin-bottom: 24px; }
   .journal-reading h2 { font-size: 32px; overflow-wrap: anywhere; }

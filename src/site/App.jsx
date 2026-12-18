@@ -62,7 +62,7 @@ function Index({ id, title, items }) {
         {work.equalContribution && <small>* Equal contribution</small>}
       </header>
       <div className="work-description">
-        <figure className="work-plate" data-work={work.id} aria-label={work.title}>
+        <figure className="work-plate" data-work={work.id} data-side={works.indexOf(work) % 2 ? 'right' : 'left'} aria-label={work.title}>
           <Suspense fallback={null}><Figure id={work.id} /></Suspense>
         </figure>
         <p>{work.blurb}</p>
