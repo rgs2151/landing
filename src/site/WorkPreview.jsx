@@ -6,7 +6,7 @@ import MobileVideo from './MobileVideo';
 
 const clips = {
   'robust-steering': previewManifest.landscape,
-  neuraljaxlib: previewManifest['neuraljax-gan'],
+  neuraljaxlib: previewManifest['neuraljax-rnn'],
   pylba: previewManifest.pylba,
 };
 
@@ -36,7 +36,7 @@ function Clip({ clip, active }) {
   </div>;
 }
 
-export default function WorkPreview({ work }) {
+export default function WorkPreview({ work, splash = false }) {
   const host = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -59,6 +59,15 @@ export default function WorkPreview({ work }) {
   }, []);
   const active = visible && !paused;
   const action = paused ? 'Play' : 'Pause';
+  const title = splash ? 'Emergent intelligence' : work.title;
+  useEffect(() => {
+    if (!splash) return;
+    const video = host.current.querySelector('video');
+    if (active) video.play().catch(error => {
+      if (error.name === 'NotAllowedError') setPaused(true);
+    });
+    else video.pause();
+  }, [active, splash]);
   function play(restart) {
     const video = host.current.querySelector('video');
     if (video) {
@@ -68,8 +77,10 @@ export default function WorkPreview({ work }) {
     if (restart) setReplay(value => value + 1);
     setPaused(false);
   }
-  return <div className="work-plate" ref={host}>
-    {loaded && <div className="preview-art" aria-hidden="true">
+  return <figure className={splash ? 'neural-print' : 'work-plate'} ref={host} aria-label={title}>
+    {splash ? <video src="/assets/videos/emergence.mp4" poster="/assets/videos/emergence.webp"
+      muted playsInline loop preload="none" aria-hidden="true" />
+      : loaded && <div className="preview-art" aria-hidden="true">
       {work.id === 'cooperation' ? <NaturePreviewClock active={active} replay={replay}>
         <NaturePreview clip={0} poster={work.clips[0].poster} />
       </NaturePreviewClock> : work.id === 'neural-field-manifold'
@@ -77,13 +88,13 @@ export default function WorkPreview({ work }) {
         : <Clip clip={clips[work.id]} active={active} />}
     </div>}
     <div className="pb-media-controls">
-      <button title={action} aria-label={action + ' ' + work.title}
+      <button title={action} aria-label={action + ' ' + title}
         onClick={() => paused ? play(false) : setPaused(true)}>
         {paused ? <Play size={17} /> : <Pause size={17} />}
       </button>
-      <button title="Replay" aria-label={'Replay ' + work.title} onClick={() => play(true)}>
+      <button title="Replay" aria-label={'Replay ' + title} onClick={() => play(true)}>
         <RotateCcw size={17} />
       </button>
     </div>
-  </div>;
+  </figure>;
 }

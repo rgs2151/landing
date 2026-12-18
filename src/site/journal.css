@@ -74,12 +74,13 @@
   width: 56%;
   margin: 0;
 }
-.neural-print canvas {
+.neural-print video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 .neural-print .pb-media-controls { right: 10px; bottom: 8px; background: var(--paper); }
@@ -91,51 +92,63 @@
   padding-bottom: 18px;
   border-bottom: 1px solid var(--ink);
 }
-.work-index sup { font: 500 13px var(--font-body); margin-left: 10px; vertical-align: top; color: var(--vermilion); }
-.work-link {
-  position: relative;
+.work {
   display: grid;
-  align-items: center;
-  grid-template-columns: 16% 1fr 29% 32px;
-  gap: 3%;
-  min-height: 155px;
-  text-decoration: none;
+  grid-template-columns: minmax(0, 1fr) 33%;
+  grid-template-rows: auto 1fr;
+  gap: 22px 6%;
+  padding: 54px 0 48px;
   border-bottom: 1px solid #d5d2ca;
-  padding-block: 20px;
 }
-.work-link h3 { font: 480 24px/1.22 var(--display); margin: 0; text-wrap: pretty; }
-.work-link h3 a { font: inherit; text-decoration: none; }
-.work-link h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-.work-link:has(a:hover) { color: var(--vermilion); }
-.venue { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 18px; font-weight: 600; color: var(--ink); }
+.work h3 { font: 490 36px/1.12 var(--display); margin: 23px 0 14px; text-wrap: pretty; }
+.work h3 a { font: inherit; text-decoration: none; }
+.work h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.venue { display: flex; gap: 18px; align-items: center; }
 .journal .venue-logo, .journal .pb-project-links a:first-child .venue-logo {
-  width: 94px; height: 32px; object-fit: contain; object-position: left center;
+  width: 128px; height: auto; object-fit: contain;
 }
-.venue time { font-size: 14px; font-weight: 450; color: #67645d; font-variant-numeric: tabular-nums; }
+.journal .venue-logo[alt="NeurIPS"], .journal .pb-project-links a:first-child .venue-logo[alt="NeurIPS"] { width: 144px; }
+.venue time { font-size: 17px; font-weight: 500; color: #625b54; font-variant-numeric: tabular-nums; }
+.byline { margin: 0; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+.byline-self { color: var(--pb-accent); font-weight: 700; white-space: nowrap; }
+.byline sup { line-height: 0; }
+.work small { display: block; margin-top: 6px; color: #625b54; }
+.work-abstract { grid-column: 1; }
+.work-abstract p { font-size: 17px; line-height: 1.62; margin: 0; text-wrap: pretty; }
+.work-abstract button {
+  padding: 10px 0; margin-top: 6px; display: inline-flex; align-items: center; gap: 5px;
+  font-size: 15px; font-weight: 550; color: var(--pb-accent);
+}
+.work-abstract button:hover { color: var(--vermilion); }
+#packages .work { padding: 34px 0 28px; gap: 14px 6%; }
+#packages h3 { font-size: 28px; margin: 0; }
+#packages .venue { float: right; margin-left: 16px; }
+#packages .byline { margin-top: 6px; }
+#packages .work-plate { width: min(100%,220px); }
 .work-plate {
   position: relative;
-  height: 212px;
+  grid-area: 1 / 2 / 3 / 3;
+  place-self: center;
+  margin: 0;
+  width: min(100%,320px);
+  aspect-ratio: 1 / 1.09;
+  box-sizing: content-box;
   display: grid;
   place-items: center;
-  padding-bottom: 32px;
+  padding-bottom: 42px;
 }
 .preview-art {
-  width: 166px;
-  max-width: 100%;
+  width: 100%;
   pointer-events: none;
-  transition: transform .4s;
 }
 .work-plate { grid-template-columns: minmax(0, 1fr); }
 .preview-art object { display: block; width: 100%; aspect-ratio: 1; }
-.work-plate .pb-media-controls { z-index: 2; right: 10px; bottom: 0; }
+.work-plate .pb-media-controls { right: 10px; bottom: 8px; }
 .preview-art .pm-packed-video { position: relative; }
 .preview-art .landing-video > video,
 .preview-art .pm-packed-video > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .preview-art .pm-packed-video > video { opacity: 0; }
 .preview-art .pm-packed-video:has(canvas[data-ready]) img { visibility: hidden; }
-.work-link > svg { justify-self: end; width: 28px; height: 28px; transition: transform .28s; }
-.work-link:has(a:hover) > svg { transform: translateX(4px); }
-.work-link:has(a:hover) .preview-art { transform: scale(1.03); }
 .journal footer { margin-block: 70px 30px; font-size: 14px; }
 .journal footer a { padding: 10px; }
 
@@ -161,15 +174,15 @@
   .intro-text h1 { font-size: 85px; }
   .intro-text p { max-width: 90%; }
   .introduction { min-height: 500px; }
-  .work-link h3 { font-size: 22px; }
+  .work h3 { font-size: 32px; }
 }
 @media (max-width: 1020px) {
   .intro-text h1 { font-size: 74px; }
   .intro-text p { font-size: 16px; }
   .introduction { min-height: 440px; }
   .neural-print { width: 56%; }
-  .work-link { grid-template-columns: 16% 1fr 26% 24px; }
-  .work-link h3 { font-size: 21px; }
+  .work h3 { font-size: 29px; }
+  .work { column-gap: 4%; }
   .contacts { gap: 0 17px; }
   .contacts a { font-size: 14px; }
 }
@@ -180,7 +193,7 @@
   .contacts { gap: 0 12px; }
   .contacts a { font-size: 14px; }
   .work-index h2 { font-size: 36px; }
-  .venue { font-size: 15px; }
+  .byline, .work-abstract p { font-size: 16px; }
   .reading-actions button { display: grid; }
   .journal-reading h2 { font-size: 38px; }
   .journal-reading :is(.pb-authors,.pb-blurb p,.pb-illustrated-abstract) { font-size: 17px; }
@@ -202,15 +215,13 @@
   .contacts { margin-top: 10px; gap: 0 14px; }
   .work-index h2 { font-size: 31px; padding-bottom: 12px; }
   .work-index + .work-index { margin-top: 18px; }
-  .work-link { grid-template-columns: 1fr 38%; gap: 10px 14px; min-height: 125px; }
-  .venue { grid-area: 1/1; flex-direction: row; align-items: center; gap: 10px; }
-  .journal .venue img { width: 78px; height: 30px; }
-  .work-link h3 { grid-area: 2/1; font-size: 18px; align-self: start; overflow-wrap: anywhere; }
-  .work-plate { grid-area: 2/2; height: auto; padding-bottom: 34px; min-width: 0; }
-  .work-plate::before { content: ''; width: min(100%,166px); aspect-ratio: 1 / 1.09; grid-area: 1/1; }
-  .work-plate .preview-art { grid-area: 1/1; }
-  .preview-art { width: min(100%,166px); aspect-ratio: 1 / 1.09; display: grid; align-items: center; }
-  .work-link > svg { grid-area: 1/2; width: 20px; height: 20px; }
+  .work { display: flex; flex-direction: column; gap: 16px; padding: 32px 0 26px; }
+  .work h3 { font-size: 27px; overflow-wrap: anywhere; margin: 18px 0 10px; }
+  .work-plate { width: min(80%,260px); }
+  #packages .work-plate { width: min(65%,190px); }
+  #packages h3 { font-size: 24px; }
+  .journal .venue-logo { width: 108px; }
+  .journal .venue-logo[alt="NeurIPS"] { width: 134px; }
   .journal-reading { margin-top: 10px; }
   .reading-actions { margin-bottom: 24px; }
   .journal-reading h2 { font-size: 32px; overflow-wrap: anywhere; }

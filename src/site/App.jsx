@@ -1,8 +1,7 @@
 import { lazy, Suspense, useLayoutEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ZoomIn, ZoomOut } from 'lucide-react';
-import NeuralPrint from './NeuralPrint';
+import { ArrowLeft, ArrowUp, ArrowUpRight, Minus, Plus, ZoomIn, ZoomOut } from 'lucide-react';
 import { pylba } from '../content/pylba';
-import { neuraljaxlib } from '../content/neuraljaxlib';
+import { neuraljaxlib, neuraljaxlibRevision } from '../content/neuraljaxlib';
 import { biography as person, projects } from '../content/site';
 import WorkPreview from './WorkPreview';
 import './styles.css';
@@ -10,7 +9,7 @@ import './journal.css';
 
 const Project = lazy(() => import('./JournalProject'));
 const previewTools = [
-  { ...neuraljaxlib, navigationTitle: neuraljaxlib.title },
+  { ...neuraljaxlib, navigationTitle: neuraljaxlib.title, blurb: neuraljaxlibRevision.abstract },
   { ...pylba, navigationTitle: 'pyLBA: Linear Ballistic Accumulators' },
 ];
 
@@ -29,7 +28,7 @@ function Masthead() {
 function Introduction() {
   const [first,last] = person.name.split(' ');
   return <section className="introduction" aria-labelledby="name">
-    <NeuralPrint />
+    <WorkPreview splash />
     <div className="intro-text">
       <h1 id="name">{first}<br />{last} <img src={person.photo} alt="" /></h1>
       <p>{person.role} <a href={person.institutionUrl}>{person.institution}</a>{person.affiliation} {person.statement}</p>
@@ -42,18 +41,40 @@ function Introduction() {
   </section>;
 }
 
+function Abstract({ work }) {
+  const [expanded, setExpanded] = useState(false);
+  const opening = work.blurb.split(/(?<=[.?])\s+/).slice(0,2).join(' ');
+  return <div className="work-abstract">
+    <p id={`abstract-${work.id}`}>{expanded ? work.blurb : opening}</p>
+    <button type="button" aria-expanded={expanded} aria-controls={`abstract-${work.id}`}
+      onClick={() => setExpanded(!expanded)}>
+      {expanded ? <Minus size={16} /> : <Plus size={16} />}
+      {expanded ? 'Show less' : work.venue ? 'Full abstract' : 'More details'}
+    </button>
+  </div>;
+}
+
 function Index({ id, title, items }) {
-  return <section className="work-index" id={id}>
-    <h2>{title}<sup>{String(items.length).padStart(2,'0')}</sup></h2>
-    {items.map(work => <div key={work.id} className="work-link">
-      <span className="venue">
-        {work.venueLogo && <img className="venue-logo" src={work.venueLogo} alt={work.venue} />}
-        <time>{work.year}</time>
-      </span>
-      <h3><a href={`#${work.id}`} id={`entry-${work.id}`}>{work.navigationTitle || work.title}</a></h3>
+  return <section className="work-index" id={id} aria-labelledby={id + '-title'}>
+    <h2 id={id + '-title'}>{title}</h2>
+    {items.map(work => <article key={work.id} className="work" aria-labelledby={`entry-${work.id}`}>
+      <header>
+        <div className="venue">
+          {work.venueLogo && <img className="venue-logo" src={work.venueLogo} alt={work.venue} />}
+          <time>{work.year}</time>
+        </div>
+        <h3><a href={`#${work.id}`} id={`entry-${work.id}`}>{work.navigationTitle || work.title}</a></h3>
+        <p className="byline">
+          {work.authors.map((author, i) => <span key={author}>{i > 0 && ', '}
+            <span className={author === person.name ? 'byline-self' : undefined}>{author}</span>
+            {work.equalContribution?.includes(author) && <sup>*</sup>}
+          </span>)}
+        </p>
+        {work.equalContribution && <small>* Equal contribution</small>}
+      </header>
       <WorkPreview work={work} />
-      <ArrowRight aria-hidden="true" strokeWidth={1.4} />
-    </div>)}
+      <Abstract work={work} />
+    </article>)}
   </section>;
 }
 
