@@ -26,15 +26,11 @@ function steer(f, x, y, weight = 1) {
   f.ay += dy * force;
 }
 
-function flock(f, group, width) {
+function flock(f, group) {
   let neighbors = 0;
   let sx = 0, sy = 0, ax = 0, ay = 0, cx = 0, cy = 0;
   for (const other of group) {
-    // Neighbors across the horizontal seam are still part of the same flock.
-    let dx = other.x - f.x;
-    if (dx > width / 2) dx -= width;
-    else if (dx < -width / 2) dx += width;
-    const dy = other.y - f.y;
+    const dx = other.x - f.x, dy = other.y - f.y;
     const d2 = dx*dx + dy*dy;
     if (!d2 || d2 >= 50*50) continue;
     neighbors++;
@@ -57,13 +53,16 @@ function flock(f, group, width) {
   steer(f, cx, cy, .9 - .7 * crowding);
 }
 
-function turnInward(f, height) {
-  const range = Math.min(78, height * .22);
+function turnInward(f, width, height) {
+  // Look ahead and bank along the nearest edge before reaching it.
+  const range = Math.min(78, width * .22, height * .22);
   const pressure = distance => Math.max(0, 1 - (distance - inset) / range) ** 2;
-  const y = f.y + f.vy * 9;
+  const x = f.x + f.vx * 9, y = f.y + f.vy * 9;
+  const nx = pressure(x) - pressure(width - x);
   const ny = pressure(y) - pressure(height - y);
-  f.ax += .21 * Math.sign(f.vx) * Math.abs(ny);
-  f.ay += .37 * ny;
+  const side = Math.sign(nx * f.vy - ny * f.vx);
+  f.ax += .37 * nx - .21 * side * ny;
+  f.ay += .37 * ny + .21 * side * nx;
 }
 
 export default function School() {
@@ -87,7 +86,7 @@ export default function School() {
           f.ax = noise.noise(f.phase, 0) * .15;
           f.ay = noise.noise(0, f.turn) * .15;
         } else {
-          flock(f, group, width);
+          flock(f, group);
           f.phase += .005;
           f.turn += .004;
           // A shared current banks neighbors together; each also wanders a little.
@@ -95,33 +94,26 @@ export default function School() {
           f.ax += noise.noise(f.phase, 0) * .04 - bend * f.vy / speed;
           f.ay += noise.noise(0, f.turn) * .04 + bend * f.vx / speed;
         }
-        turnInward(f, height);
+        turnInward(f, width, height);
         f.vx += f.ax;
         f.vy += f.ay;
         const limit = Math.min(1, speed / Math.hypot(f.vx, f.vy));
         f.vx *= limit;
         f.vy *= limit;
-        f.x = (f.x + f.vx + width) % width;
+        f.x = inside(f.x + f.vx, width);
         f.y = inside(f.y + f.vy, height);
       }
-    }
-
-    function drawTriangle(f, x) {
-      ctx.save();
-      ctx.translate(x, f.y);
-      ctx.rotate(Math.atan2(f.vy, f.vx));
-      ctx.fill(triangle);
-      ctx.restore();
     }
 
     function draw() {
       ctx.clearRect(0, 0, width, height);
       for (const f of group) {
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(Math.atan2(f.vy, f.vx));
         ctx.fillStyle = f === group.at(-1) ? accent : '#a8a8a8c8';
-        drawTriangle(f, f.x);
-        // Paint the clipped tip at the other edge before the center crosses.
-        if (f.x < inset) drawTriangle(f, f.x + width);
-        if (f.x > width - inset) drawTriangle(f, f.x - width);
+        ctx.fill(triangle);
+        ctx.restore();
       }
     }
 
@@ -129,7 +121,7 @@ export default function School() {
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
       for (const f of group) {
-        f.x = f.x * w / width;
+        f.x = inside(f.x * w / width, w);
         f.y = inside(f.y * h / height, h);
       }
       width = w;
@@ -141,7 +133,7 @@ export default function School() {
       if (!group.length) {
         for (let i = 0; i < 70; i++) {
           group.push(spawn(
-            Math.random() * w, inset + Math.random() * (h - 2*inset),
+            inset + Math.random() * (w - 2*inset), inset + Math.random() * (h - 2*inset),
           ));
         }
         if (motion.matches) for (let i = 0; i < 100; i++) advance();
@@ -172,7 +164,7 @@ export default function School() {
       if (!(event.buttons & 1) || !event.isPrimary || group.length >= 250) return;
       const x = event.offsetX, y = event.offsetY;
       if (x < 0 || y < 0 || x > width || y > height) return;
-      group.push(spawn(x % width, inside(y, height)));
+      group.push(spawn(inside(x, width), inside(y, height)));
       if (motion.matches) draw();
     }
 
