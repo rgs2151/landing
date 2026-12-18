@@ -8,6 +8,7 @@ export const profile = {
   email: 'rgs2151@columbia.edu',
   github: 'https://github.com/rgs2151',
   githubLabel: 'github.com/rgs2151',
+  linkedin: 'https://www.linkedin.com/in/rudramanisingha/',
   statement: 'I build models to understand the brain.',
   role: 'I am a Data Scientist at the',
   institution: 'Program in Memory Longevity',
@@ -44,6 +45,8 @@ export const paper = {
   strip: '/assets/videos/paper-wide.mp4',
   stripPoster: '/assets/videos/paper-wide.jpg',
   natureLogo: '/assets/logos/nature.svg',
+  venue: 'Nature',
+  venueLogo: '/assets/logos/nature.svg',
   githubLogo: '/assets/logos/github.svg',
 };
 
@@ -59,8 +62,10 @@ export const robustSteering = {
   title: 'Mind Control of LLMs via Closed-Loop Stimulation: Out-of-Distribution Robustness',
   url: 'https://rgs2151.github.io/controller/',
   code: 'https://github.com/rgs2151/controller',
-  year: '2026',
-  status: 'Under review',
+  year: '2027',
+  status: 'Accepted',
+  venue: 'ICLR',
+  venueLogo: '/assets/logos/iclr.svg',
   authors: ['Kasra Fallah', 'Rudramani Singha', 'Hannah Ghanei', 'Paul Sajda', 'James Anderson', 'Erfan Zabeh'],
   equalContribution: ['Kasra Fallah', 'Rudramani Singha'],
   reference: 'design/references/papers/llm-robust-stimulation.pdf',
@@ -75,13 +80,14 @@ export const neuralFieldManifold = {
   year: '2026',
   status: 'Accepted',
   venue: 'NeurIPS',
+  venueLogo: '/assets/logos/neurips.svg',
   authors: ['Kasra Fallah', 'Haoyu Novak Chen', 'Rudramani Singha', 'Eunji Kong', 'Gergely Turi', 'Attila Losonczy', 'Erfan Zabeh'],
   reference: 'design/references/papers/neural-field-manifold.pdf',
   blurb: neuralFieldManifoldBlurb.trim(),
 };
 
 export const projects = [
-  { id: 'cooperation', ...paper },
   robustSteering,
   neuralFieldManifold,
+  { id: 'cooperation', ...paper },
 ];

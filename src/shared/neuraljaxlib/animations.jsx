@@ -26,7 +26,7 @@ export const neuraljaxBrainAnimations = neuraljaxAnimations.map(asset => brainRe
 
 let galleryModule;
 const galleryAsset = {
-  id: 'gallery', label: 'NeuralJAXlib', fps: 60, designWidth: 1248, controlsInset: true,
+  id: 'gallery', label: 'JAXsaw', fps: 60, designWidth: 1248, controlsInset: true,
   load: () => galleryModule ??= import('./vendor/composite/animation').then(module => ({ render: module.default })),
 };
 export function NeuralJAXGallery(props) {

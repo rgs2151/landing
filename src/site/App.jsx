@@ -3,34 +3,21 @@ import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ZoomIn, ZoomOut } from 'l
 import NeuralPrint from './NeuralPrint';
 import { pylba } from '../content/pylba';
 import { neuraljaxlib } from '../content/neuraljaxlib';
-import { biography as person, projects, paper } from '../content/site';
-import { previewManifest } from '../assets/landingPreviews';
+import { biography as person, projects } from '../content/site';
+import WorkPreview from './WorkPreview';
 import './styles.css';
 import './journal.css';
 
 const Project = lazy(() => import('./JournalProject'));
 const previewTools = [
-  { ...neuraljaxlib, navigationTitle: neuraljaxlib.title, year: 2026 },
+  { ...neuraljaxlib, navigationTitle: neuraljaxlib.title },
   { ...pylba, navigationTitle: 'pyLBA: Linear Ballistic Accumulators' },
 ];
 
 const works = [...projects, ...previewTools];
-const artwork = {
-  cooperation: paper.clips[0].poster,
-  'robust-steering': previewManifest.landscape.poster,
-  'neural-field-manifold': previewManifest.manifold.poster,
-  neuraljaxlib: previewManifest['neuraljax-gan'].poster,
-  pylba: previewManifest.pylba.poster,
-};
 
 function Masthead() {
   return <header className="masthead">
-    <a href="#about" className="monogram" aria-label={person.name}>
-      <svg viewBox="-23 -23 46 46" aria-hidden="true">
-        {Array.from({length: 13}, (_, i) =>
-          <ellipse key={i} rx="5" ry="21" fill="none" stroke="currentColor" strokeWidth="1.3" transform={`rotate(${i * 180 / 13})`} />)}
-      </svg>
-    </a>
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#research">Research</a>
@@ -49,6 +36,7 @@ function Introduction() {
       <div className="contacts">
         <a href={`mailto:${person.email}`}>{person.email}<ArrowUpRight /></a>
         <a href={person.github}>GitHub<ArrowUpRight /></a>
+        <a href={person.linkedin}>LinkedIn<ArrowUpRight /></a>
       </div>
     </div>
   </section>;
@@ -57,15 +45,15 @@ function Introduction() {
 function Index({ id, title, items }) {
   return <section className="work-index" id={id}>
     <h2>{title}<sup>{String(items.length).padStart(2,'0')}</sup></h2>
-    {items.map(work => <a key={work.id} className="work-link" href={`#${work.id}`} id={`entry-${work.id}`}>
+    {items.map(work => <div key={work.id} className="work-link">
       <span className="venue">
-        {work.id === 'cooperation' ? <img src={paper.natureLogo} alt="Nature" /> : work.venue || work.status}
+        {work.venueLogo && <img className="venue-logo" src={work.venueLogo} alt={work.venue} />}
         <time>{work.year}</time>
       </span>
-      <h3>{work.navigationTitle || work.title}</h3>
-      <img className="work-plate" src={artwork[work.id]} alt="" loading="lazy" />
+      <h3><a href={`#${work.id}`} id={`entry-${work.id}`}>{work.navigationTitle || work.title}</a></h3>
+      <WorkPreview work={work} />
       <ArrowRight aria-hidden="true" strokeWidth={1.4} />
-    </a>)}
+    </div>)}
   </section>;
 }
 

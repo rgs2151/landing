@@ -102,7 +102,7 @@ export function ProjectDetail({ id, headingRef, portraitSlot, portraitFirst = fa
     <p className="pb-authors">{content.authors.map((author, index) => <span key={author}>{index > 0 ? ', ' : ''}<span className={author === profile.name ? 'pb-self' : undefined}>{author}</span>{content.equalContribution?.includes(author) && <sup>*</sup>}</span>)}</p>
     {content.equalContribution && <p className="pb-equal">* Equal contribution</p>}
     <div className="pb-project-links">
-      <a href={content.url} target="_blank" rel="noopener noreferrer">{id === 'cooperation' ? <><img src={paper.natureLogo} alt="Nature" /> {content.year}</> : publication(id, omitAccepted)}<ArrowUpRight size={17} /></a>
+      <a href={content.url} target="_blank" rel="noopener noreferrer"><img className="venue-logo" src={content.venueLogo} alt={content.venue} /> {content.year}<ArrowUpRight size={17} /></a>
       <a href={content.code} target="_blank" rel="noopener noreferrer"><img src={paper.githubLogo} alt="GitHub" /> code<ArrowUpRight size={17} /></a>
     </div>
     <div className="pb-project-media">

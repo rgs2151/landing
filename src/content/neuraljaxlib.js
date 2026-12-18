@@ -1,18 +1,17 @@
 import introduction from './neuraljaxlib.md?raw';
 import abstract from './neuraljaxlib-abstract.md?raw';
-import logo from '../shared/neuraljaxlib/logo.svg';
 import { profile } from './site';
 
 // Source README/gallery descriptions; the accepted abstract is exported below.
 export const neuraljaxlib = {
   id: 'neuraljaxlib',
-  title: 'NeuralJAXlib',
-  shortTitle: 'NeuralJAXlib',
-  logo,
-  year: 2024,
+  title: 'JAXsaw',
+  shortTitle: 'JAXsaw',
+  logo: '/assets/logos/jaxsaw.svg',
+  year: 2026,
   authors: [profile.name],
-  code: 'https://github.com/rgs2151/NeuralJAXlib',
-  url: 'https://rgs2151.github.io/NeuralJAXlib/',
+  code: 'https://github.com/rgs2151/JAXsaw',
+  url: 'https://rgs2151.github.io/JAXsaw/',
   introduction: introduction.trim(),
   descriptions: {
     cnn: 'A bold red window scans the handwritten digit continuously, alternating direction between rows. Each completed 2\u00d72 patch is replaced in the same place by one larger pixel containing its maximum value. Four passes reduce the padded image from 32\u00d732 to 16\u00d716 to 8\u00d78 to 4\u00d74 to 2\u00d72 while maintaining the square\u2019s physical size.',
@@ -26,7 +25,7 @@ export const neuraljaxlib = {
 export const neuraljaxlibRevision = {
   abstract: abstract.trim(),
   resourceLinks: [
-    { label: 'Architecture tutorials', url: 'https://rgs2151.github.io/NeuralJAXlib/docs/learning.html' },
-    { label: 'API tutorials', url: 'https://rgs2151.github.io/NeuralJAXlib/docs/api_tutorials.html' },
+    { label: 'Architecture tutorials', url: 'https://rgs2151.github.io/JAXsaw/docs/learning.html' },
+    { label: 'API tutorials', url: 'https://rgs2151.github.io/JAXsaw/docs/api_tutorials.html' },
   ],
 };
