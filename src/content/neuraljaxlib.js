@@ -5,7 +5,7 @@ import { profile } from './site';
 // Source README/gallery descriptions; the accepted abstract is exported below.
 export const neuraljaxlib = {
   id: 'neuraljaxlib',
-  title: 'JAXsaw',
+  title: 'JAXsaw: Visualizing Composable Neural Architectures',
   shortTitle: 'JAXsaw',
   logo: '/assets/logos/jaxsaw.svg',
   year: 2026,
