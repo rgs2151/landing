@@ -12,6 +12,8 @@
     "test:steering": "node --test tests/steering-timeline.test.js"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "lucide-react": "^1.50.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

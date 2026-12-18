@@ -86,7 +86,7 @@ function NatureVideo() {
   </div>;
 }
 
-function ProjectDetail({ id, headingRef, portraitSlot, portraitFirst = false, portraitPhoto = false, tools, omitAccepted, aboutProfile = profile }) {
+export function ProjectDetail({ id, headingRef, portraitSlot, portraitFirst = false, portraitPhoto = false, tools, omitAccepted, aboutProfile = profile }) {
   const tool = tools.find(tool => tool.id === id);
   if (tool) return <ToolDetail tool={tool} headingRef={headingRef} />;
   if (id === 'about') return <article className="pb-about">
