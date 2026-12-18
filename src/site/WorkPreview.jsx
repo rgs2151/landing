@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
+import EmergentField from './EmergentField';
+
+const original = new URLSearchParams(window.location.search).get('splash') === 'original';
 
 export default function Splash() {
   const host = useRef(null);
+  const [replay, setReplay] = useState(0);
   const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
@@ -24,12 +28,14 @@ export default function Splash() {
   const title = 'Emergent intelligence';
   useEffect(() => {
     const video = host.current.querySelector('video');
+    if (!video) return;
     if (active) video.play().catch(error => {
       if (error.name === 'NotAllowedError') setPaused(true);
     });
     else video.pause();
   }, [active]);
   function play(restart) {
+    if (restart && !original) setReplay(value => value + 1);
     const video = host.current.querySelector('video');
     if (video) {
       if (restart) video.currentTime = 0;
@@ -38,8 +44,8 @@ export default function Splash() {
     setPaused(false);
   }
   return <figure className="neural-print" ref={host} aria-label={title}>
-    <video src="/assets/videos/emergence.mp4" poster="/assets/videos/emergence.webp"
-      muted playsInline loop preload="none" aria-hidden="true" />
+    {original ? <video src="/assets/videos/emergence.mp4" poster="/assets/videos/emergence.webp"
+      muted playsInline loop preload="none" aria-hidden="true" /> : <EmergentField active={active} key={replay} />}
     <div className="pb-media-controls">
       <button title={action} aria-label={action + ' ' + title}
         onClick={() => paused ? play(false) : setPaused(true)}>
