@@ -54,7 +54,7 @@ function Index({ id, title, items }) {
           <time>{work.year}</time>
         </div>}
         <h3><a href={`#${work.id}`} id={`entry-${work.id}`}><ProjectTitle project={work} /></a></h3>
-        {id === 'packages' ? <time className="tool-year">{work.year}</time> : <p className="byline">
+        {id === 'research' && <p className="byline">
           {work.authors.map((author, i) => <span key={author}>{i > 0 && ', '}
             <span className={author === person.name ? 'byline-self' : undefined}>{author}</span>
             {work.equalContribution?.includes(author) && <sup>*</sup>}
