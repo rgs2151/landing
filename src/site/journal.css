@@ -83,7 +83,7 @@
   margin-left: .015em;
 }
 .intro-text p { max-width: 520px; font-size: 17px; line-height: 1.52; margin: 0; text-wrap: pretty; }
-.intro-text p a { text-decoration-color: var(--pb-accent); }
+.intro-text p strong { color: var(--pb-accent); }
 .contacts { gap: 0 18px; margin-top: 17px; flex-wrap: wrap; }
 .contacts a, .reading-actions a { display: inline-flex; align-items: center; gap: 5px; }
 .contacts svg { color: var(--pb-accent); width: 17px; height: 17px; transition: transform .22s; }

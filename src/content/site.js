@@ -19,9 +19,7 @@ export const profile = {
 
 export const biography = {
   ...profile,
-  role: 'I am a data scientist in the',
-  affiliation: ' at UT Southwestern Medical Center.',
-  statement: 'I received my M.S. in Biomedical Engineering from Columbia University. My research combines computational neuroscience and machine learning to study neural dynamics and information processing in biological and artificial neural networks.',
+  statement: 'I’m a computational neuroscientist working to **reverse-engineer intelligence**. I interpret neural dynamics in both the brain and artificial neural networks. I’m particularly interested in the mechanisms that give rise to **flexible cognition** across these systems. My broader ambition is to uncover the fundamental principles of intelligence and use them to build more capable artificial systems.',
 };
 
 export const paper = {

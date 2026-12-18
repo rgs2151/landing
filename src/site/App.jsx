@@ -34,7 +34,9 @@ function Introduction() {
     <Suspense fallback={<div className="neural-print" />}><Splash /></Suspense>
     <div className="intro-text">
       <h1 id="name">{first}<br />{last} <img src={person.photo} alt="" /></h1>
-      <p>{person.role} <a href={person.institutionUrl}>{person.institution}</a>{person.affiliation} {person.statement}</p>
+      <p>{person.statement.split('**').map((part, i) =>
+        i % 2 ? <strong key={i}>{part}</strong> : part
+      )}</p>
       <div className="contacts">
         <a href={`mailto:${person.email}`}>{person.email}<ArrowUpRight /></a>
         <a href={person.scholar}>Google Scholar<ArrowUpRight /></a>
