@@ -113,7 +113,7 @@
 .fold-switch button:hover { background: #f5ebeb; }
 .fold-switch button[aria-pressed="true"] { background: var(--pb-accent); color: var(--paper); }
 .work-index { padding-top: 24px; scroll-margin-top: 10px; }
-.work-index + .work-index { margin-top: 96px; }
+.work-index + .work-index { padding-top: 0; }
 .work-index h2 {
   margin: 0 0 42px;
   font: 460 44px/1.1 var(--display);
@@ -221,7 +221,6 @@
   .intro-text p { max-width: none; }
   .contacts { margin-top: 10px; gap: 0 14px; }
   .work-index h2 { font-size: 31px; margin-bottom: 30px; }
-  .work-index + .work-index { margin-top: 56px; }
   .section-break { width: 56px; margin-block: 28px 32px; }
   #packages .work + .work { padding-top: 80px; }
   .work h3 { font-size: 27px; overflow-wrap: anywhere; margin: 18px 0 10px; }
