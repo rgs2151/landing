@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import EmergentField from './EmergentField';
+import FoldingPrint from './FoldingPrint';
 
-const original = new URLSearchParams(window.location.search).get('splash') === 'original';
+const version = new URLSearchParams(window.location.search).get('splash');
+const original = version === 'original';
 
 export default function Splash() {
+  return original || version === 'field' ? <PreviousSplash /> : <FoldingPrint />;
+}
+
+function PreviousSplash() {
   const host = useRef(null);
   const [replay, setReplay] = useState(0);
   const [visible, setVisible] = useState(false);
