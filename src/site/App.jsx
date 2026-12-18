@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUp, ArrowUpRight, ZoomIn, ZoomOut } from 'lucide-react'
 import { pylba } from '../content/pylba';
 import { neuraljaxlib, neuraljaxlibRevision } from '../content/neuraljaxlib';
 import { biography as person, projects } from '../content/site';
+import ProjectTitle from '../shared/ProjectTitle';
 import Splash from './WorkPreview';
 import './styles.css';
 import './journal.css';
@@ -10,8 +11,8 @@ import './journal.css';
 const Project = lazy(() => import('./JournalProject'));
 const Figure = lazy(() => import('./JournalProject').then(module => ({ default: module.ProjectFigure })));
 const previewTools = [
-  { ...neuraljaxlib, navigationTitle: neuraljaxlib.title, blurb: neuraljaxlibRevision.abstract },
-  { ...pylba, navigationTitle: 'pyLBA: Linear Ballistic Accumulators' },
+  { ...neuraljaxlib, blurb: neuraljaxlibRevision.abstract },
+  pylba,
 ];
 
 const works = [...projects, ...previewTools];
@@ -52,7 +53,7 @@ function Index({ id, title, items }) {
           {work.venueLogo && <img className="venue-logo" src={work.venueLogo} alt={work.venue} />}
           <time>{work.year}</time>
         </div>
-        <h3><a href={`#${work.id}`} id={`entry-${work.id}`}>{work.navigationTitle || work.title}</a></h3>
+        <h3><a href={`#${work.id}`} id={`entry-${work.id}`}><ProjectTitle project={work} /></a></h3>
         <p className="byline">
           {work.authors.map((author, i) => <span key={author}>{i > 0 && ', '}
             <span className={author === person.name ? 'byline-self' : undefined}>{author}</span>
@@ -76,7 +77,7 @@ function Reading({ work }) {
   const label = zoom ? 'Fit figures to screen' : 'Enlarge figures';
   return <div className="journal-reading" data-zoom={zoom}>
     <div className="reading-actions">
-      <a href={`#entry-${work.id}`}><ArrowLeft size={18} />{work.navigationTitle ? 'Tools & Packages' : 'Research Publications'}</a>
+      <a href={`#entry-${work.id}`}><ArrowLeft size={18} />{work.venue ? 'Research Publications' : 'Tools & Packages'}</a>
       {work.id !== 'pylba' && <button title={label} aria-label={label} aria-pressed={zoom} onClick={() => setZoom(!zoom)}>
         {zoom ? <ZoomOut /> : <ZoomIn />}
       </button>}
