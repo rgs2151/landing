@@ -104,7 +104,8 @@
 }
 .journal .venue-logo[alt="ICLR"], .journal .pb-project-links a:first-child .venue-logo[alt="ICLR"] { width: min(184px, 68vw); }
 .journal .venue-logo[alt="NeurIPS"], .journal .pb-project-links a:first-child .venue-logo[alt="NeurIPS"] { width: min(212px, 68vw); }
-.venue time { font-size: 17px; font-weight: 500; color: #625b54; font-variant-numeric: tabular-nums; }
+.work h3:first-child { margin-top: 0; }
+.venue time, .tool-year { font-size: 17px; font-weight: 500; color: #625b54; font-variant-numeric: tabular-nums; }
 .byline { margin: 0; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
 .byline-self { color: var(--pb-accent); font-weight: 700; white-space: nowrap; }
 .byline sup { line-height: 0; }

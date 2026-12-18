@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { profile, paper } from '../content/site';
+import { paper } from '../content/site';
 import ProjectTitle from './ProjectTitle';
 
 function ToolFigure({ figure, showMedia = true, inlineFigures = [] }) {
@@ -25,9 +25,7 @@ export default function ToolDetail({ tool, headingRef }) {
   const Gallery = tool.Gallery;
   return <article className="pb-project pb-tool" aria-labelledby="pb-project-heading">
     <h2 id="pb-project-heading" ref={headingRef} tabIndex={-1}><ProjectTitle project={tool} /></h2>
-    <p className="pb-authors">{tool.authors.map((author, index) => <span key={author}>
-      {index > 0 ? ', ' : ''}<span className={author === profile.name ? 'pb-self' : undefined}>{author}</span>
-    </span>)}</p>
+    <time className="tool-year">{tool.year}</time>
     <div className="pb-project-links">
       <a href={tool.code} target="_blank" rel="noopener noreferrer"><img src={paper.githubLogo} alt="GitHub" /> code<ArrowUpRight size={17} /></a>
       {tool.resourceLinks?.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<ArrowUpRight size={17} /></a>)}

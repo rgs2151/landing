@@ -49,17 +49,17 @@ function Index({ id, title, items }) {
     <h2 id={id + '-title'}>{title}</h2>
     {items.map(work => <article key={work.id} className="work" aria-labelledby={`entry-${work.id}`}>
       <header>
-        <div className="venue">
+        {id === 'research' && <div className="venue">
           {work.venueLogo && <img className="venue-logo" src={work.venueLogo} alt={work.venue} />}
           <time>{work.year}</time>
-        </div>
+        </div>}
         <h3><a href={`#${work.id}`} id={`entry-${work.id}`}><ProjectTitle project={work} /></a></h3>
-        <p className="byline">
+        {id === 'packages' ? <time className="tool-year">{work.year}</time> : <p className="byline">
           {work.authors.map((author, i) => <span key={author}>{i > 0 && ', '}
             <span className={author === person.name ? 'byline-self' : undefined}>{author}</span>
             {work.equalContribution?.includes(author) && <sup>*</sup>}
           </span>)}
-        </p>
+        </p>}
         {work.equalContribution && <small>* Equal contribution</small>}
       </header>
       <div className="work-description">
