@@ -1,19 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { SimplexNoise } from 'three/addons/math/SimplexNoise.js';
 
-// Flocking behavior and palette: https://sakana.ai/sketch.js
+// Flocking reference: https://sakana.ai/sketch.js
 // Reynolds' boids, as in Daniel Shiffman's The Nature of Code.
 const speed = 3;
 const step = 1000 / 60;
-const fish = new Path2D(`
-  M-9.5 -3.4 Q-6 -3.3 -3.7 -1.1 L-2.4 -4.4 H-6.4
-  A.56 .56 0 0 1 -6.4 -5.52 H-1.2 Q5 -5.5 9.25 -.32 Q9.52 0 9.25 .32
-  Q5 5.5 -1.2 5.52 H-6.4 A.56 .56 0 0 1 -6.4 4.4 H-2.4 L-3.7 1.1
-  Q-6 3.3 -9.5 3.4 A.55 .55 0 0 1 -9.5 2.3 Q-6.4 2.1 -4.35 0
-  Q-6.4 -2.1 -9.5 -2.3 A.55 .55 0 0 1 -9.5 -3.4 Z
-  M-1.2 -4.4 Q-1.46 -1.8 -2.99 0 Q-1.46 1.8 -1.2 4.4
-  Q4.23 4.25 8 0 Q4.23 -4.25 -1.2 -4.4 Z
-`);
+const triangle = new Path2D('M9 0 L-6 -5 L-6 5 Z');
+const inset = 11;
+const inside = (value, size) => Math.max(inset, Math.min(size - inset, value));
 
 function spawn(x, y) {
   return {
@@ -55,11 +49,24 @@ function flock(f, group) {
   steer(f, cx, cy);
 }
 
+function turnInward(f, width, height) {
+  // Look ahead and bank along the nearest edge before reaching it.
+  const range = Math.min(78, width * .22, height * .22);
+  const pressure = distance => Math.max(0, 1 - (distance - inset) / range) ** 2;
+  const x = f.x + f.vx * 9, y = f.y + f.vy * 9;
+  const nx = pressure(x) - pressure(width - x);
+  const ny = pressure(y) - pressure(height - y);
+  const side = Math.sign(nx * f.vy - ny * f.vx);
+  f.ax += .37 * nx - .21 * side * ny;
+  f.ay += .37 * ny + .21 * side * nx;
+}
+
 export default function School() {
   const ref = useRef(null);
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas.getContext('2d');
+    const accent = getComputedStyle(canvas).getPropertyValue('--pb-accent').trim();
     const noise = new SimplexNoise();
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const group = [];
@@ -70,18 +77,17 @@ export default function School() {
         if (f === group.at(-1)) {
           f.phase += .002;
           f.turn += .003;
-          f.ax = noise.noise(f.phase, 0) * 5.5;
-          f.ay = noise.noise(0, f.turn) * 5.5;
+          f.ax = noise.noise(f.phase, 0) * .15;
+          f.ay = noise.noise(0, f.turn) * .15;
         } else flock(f, group);
+        turnInward(f, width, height);
         f.vx += f.ax;
         f.vy += f.ay;
         const limit = Math.min(1, speed / Math.hypot(f.vx, f.vy));
-        f.x += f.vx *= limit;
-        f.y += f.vy *= limit;
-        if (f.x > width+3) f.x = -3;
-        else if (f.x < -3) f.x = width+3;
-        if (f.y > height+3) f.y = -3;
-        else if (f.y < -3) f.y = height+3;
+        f.vx *= limit;
+        f.vy *= limit;
+        f.x = inside(f.x + f.vx, width);
+        f.y = inside(f.y + f.vy, height);
       }
     }
 
@@ -91,8 +97,8 @@ export default function School() {
         ctx.save();
         ctx.translate(f.x, f.y);
         ctx.rotate(Math.atan2(f.vy, f.vx));
-        ctx.fillStyle = f === group.at(-1) ? '#e10600' : '#a8a8a8c8';
-        ctx.fill(fish, 'evenodd');
+        ctx.fillStyle = f === group.at(-1) ? accent : '#a8a8a8c8';
+        ctx.fill(triangle);
         ctx.restore();
       }
     }
@@ -101,8 +107,8 @@ export default function School() {
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
       for (const f of group) {
-        f.x *= w / width;
-        f.y *= h / height;
+        f.x = inside(f.x * w / width, w);
+        f.y = inside(f.y * h / height, h);
       }
       width = w;
       height = h;
@@ -112,7 +118,9 @@ export default function School() {
       ctx.scale(canvas.width / w, canvas.height / h);
       if (!group.length) {
         for (let i = 0; i < 70; i++) {
-          group.push(i < 35 ? spawn(w/2, h/2) : spawn(Math.random()*w, Math.random()*h));
+          group.push(i < 35 ? spawn(w/2, h/2) : spawn(
+            inset + Math.random() * (w - 2*inset), inset + Math.random() * (h - 2*inset),
+          ));
         }
         if (motion.matches) for (let i = 0; i < 100; i++) advance();
       }
@@ -142,7 +150,7 @@ export default function School() {
       if (!(event.buttons & 1) || !event.isPrimary || group.length >= 250) return;
       const x = event.offsetX, y = event.offsetY;
       if (x < 0 || y < 0 || x > width || y > height) return;
-      group.push(spawn(x, y));
+      group.push(spawn(inside(x, width), inside(y, height)));
       if (motion.matches) draw();
     }
 
