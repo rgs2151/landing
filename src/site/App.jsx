@@ -45,10 +45,23 @@ function Introduction() {
   </section>;
 }
 
+function SectionBreak() {
+  return <svg className="section-break" viewBox="0 0 72 26" aria-hidden="true">
+    <g fill="#a8a8a8">
+      <path d="M3 14 12 16 5 20Z" />
+      <path d="M16 5 27 9 17 12Z" />
+      <path d="M24 17 34 18 26 23Z" />
+      <path d="M38 8 49 9 40 15Z" />
+    </g>
+    <path fill="var(--pb-accent)" d="M54 5 69 5 57 14Z" />
+  </svg>;
+}
+
 function Index({ id, title, items }) {
   return <section className="work-index" id={id} aria-labelledby={id + '-title'}>
     <h2 id={id + '-title'}>{title}</h2>
-    {items.map(work => <article key={work.id} className="work" aria-labelledby={`entry-${work.id}`}>
+    {items.map((work, index) => <article key={work.id} className="work" aria-labelledby={`entry-${work.id}`}>
+      {index > 0 && <SectionBreak />}
       <header>
         {id === 'research' && <div className="venue">
           {work.venueLogo && <img className="venue-logo" src={work.venueLogo} alt={work.venue} />}

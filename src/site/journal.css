@@ -113,16 +113,16 @@
 .fold-switch button:hover { background: #f5ebeb; }
 .fold-switch button[aria-pressed="true"] { background: var(--pb-accent); color: var(--paper); }
 .work-index { padding-top: 24px; scroll-margin-top: 10px; }
-.work-index + .work-index { margin-top: 46px; }
+.work-index + .work-index { margin-top: 96px; }
 .work-index h2 {
-  margin: 0;
+  margin: 0 0 42px;
   font: 460 44px/1.1 var(--display);
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--ink);
 }
-.work {
-  padding: 54px 0 48px;
-  border-bottom: 1px solid #d5d2ca;
+.section-break {
+  display: block;
+  width: 72px;
+  height: auto;
+  margin: 44px auto 48px;
 }
 .work h3 { font: 490 36px/1.12 var(--display); margin: 23px 0 14px; text-wrap: pretty; }
 .work h3 a { font: inherit; text-decoration: none; }
@@ -219,9 +219,9 @@
   .intro-text h1 { font-size: 74px; margin-bottom: 15px; }
   .intro-text p { max-width: none; }
   .contacts { margin-top: 10px; gap: 0 14px; }
-  .work-index h2 { font-size: 31px; padding-bottom: 12px; }
-  .work-index + .work-index { margin-top: 18px; }
-  .work { padding: 32px 0 26px; }
+  .work-index h2 { font-size: 31px; margin-bottom: 30px; }
+  .work-index + .work-index { margin-top: 56px; }
+  .section-break { width: 56px; margin-block: 28px 32px; }
   .work h3 { font-size: 27px; overflow-wrap: anywhere; margin: 18px 0 10px; }
   .work-plate[data-work] { width: 100%; float: none; margin: 0 auto 18px; }
   .work-plate[data-work="pylba"] { max-width: 260px; }
