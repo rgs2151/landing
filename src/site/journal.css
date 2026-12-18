@@ -67,6 +67,58 @@
 .contacts a, .reading-actions a { display: inline-flex; align-items: center; gap: 5px; }
 .contacts svg { color: var(--pb-accent); width: 17px; height: 17px; transition: transform .22s; }
 .contacts a:hover svg { transform: translate(2px,-2px); }
+.journal[data-sky] .masthead { position: relative; z-index: 1; }
+.journal[data-sky] .introduction { padding-block: 8px 76px; }
+.summer-sky {
+  position: absolute;
+  inset: -86px auto 0 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  overflow: hidden;
+  pointer-events: none;
+  background: #beeafa url('/images/summer-sky.png') 28% center / cover no-repeat;
+}
+.summer-sky::before, .summer-sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.summer-sky::before {
+  background: inherit;
+  mask-image: linear-gradient(black 58%, transparent 81%);
+  animation: sky-drift 36s ease-in-out infinite alternate;
+}
+@keyframes sky-drift {
+  from { transform: translateX(-2.4%) scale(1.055); }
+  to { transform: translateX(2.4%) scale(1.055); }
+}
+.summer-sky::after {
+  background:
+    linear-gradient(to bottom, #fffdf3da, transparent 17%),
+    radial-gradient(ellipse 48% 32% at 20% 79%, #fffdf3d9 10%, #fffdf39c 55%, transparent 86%),
+    linear-gradient(90deg, #fffdf34a 25%, transparent 60%);
+}
+.intro-portrait {
+  grid-area: 1/2;
+  justify-self: center;
+  position: relative;
+  width: min(63%, 360px);
+  aspect-ratio: 1;
+  border: 6px solid var(--paper);
+  box-shadow: 0 8px 28px #163b5533;
+}
+@media (prefers-reduced-motion: reduce) {
+  .summer-sky::before { display: none; }
+}
+@media (max-width: 740px) {
+  .summer-sky { top: -68px; background-position: 17% center; }
+  .summer-sky::after { background: linear-gradient(#fffdf3d9, transparent 18%, #fffdf3b8 66%, #fffdf392 86%, transparent); }
+  .intro-portrait { width: min(49%, 224px); align-self: center; margin: 10px 0 26px; border-width: 4px; }
+}
+@media (min-width: 1021px) and (max-height: 800px) {
+  .summer-sky { top: -70px; }
+  .intro-portrait { max-width: 310px; }
+}
 .neural-print {
   position: absolute;
   inset: 0 -2% 0 auto;
