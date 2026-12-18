@@ -19,7 +19,7 @@ export const profile = {
 
 export const biography = {
   ...profile,
-  statement: 'I’m a computational neuroscientist working to **reverse-engineer intelligence**. I interpret neural dynamics in both the brain and artificial neural networks. I’m particularly interested in the mechanisms that give rise to **flexible cognition** across these systems. My broader ambition is to uncover the fundamental principles of intelligence and use them to build more capable artificial systems.',
+  statement: 'I’m a computational neuroscientist working to reverse-engineer intelligence. I interpret neural dynamics in both the brain and artificial neural networks. I’m particularly interested in the mechanisms that give rise to **flexible cognition** across these systems. My broader ambition is to uncover the fundamental principles of intelligence and use them to build more capable artificial systems.',
 };
 
 export const paper = {
