@@ -16,7 +16,6 @@
 .site.journal {
   --paper: #fcfbf7;
   --ink: #1b1a18;
-  --vermilion: #c93319;
   --font-body: 'DM Sans', Arial, sans-serif;
   --display: Newsreader, Georgia, serif;
   background: var(--paper);
@@ -27,7 +26,7 @@
 }
 .journal :is(.masthead,main,footer) { max-width: 1280px; margin-inline: auto; }
 .journal a { transition: color .2s; }
-.journal a:hover { color: var(--vermilion); }
+.journal a:hover { color: var(--pb-accent); }
 .masthead, .journal footer, .reading-actions {
   display: flex;
   align-items: center;
@@ -63,10 +62,10 @@
   margin-left: .015em;
 }
 .intro-text p { max-width: 520px; font-size: 17px; line-height: 1.52; margin: 0; text-wrap: pretty; }
-.intro-text p a { text-decoration-color: var(--vermilion); }
-.contacts { gap: 26px; margin-top: 17px; flex-wrap: wrap; }
+.intro-text p a { text-decoration-color: var(--pb-accent); }
+.contacts { gap: 0 18px; margin-top: 17px; flex-wrap: wrap; }
 .contacts a, .reading-actions a { display: inline-flex; align-items: center; gap: 5px; }
-.contacts svg { color: var(--vermilion); width: 17px; height: 17px; transition: transform .22s; }
+.contacts svg { color: var(--pb-accent); width: 17px; height: 17px; transition: transform .22s; }
 .contacts a:hover svg { transform: translate(2px,-2px); }
 .neural-print {
   position: absolute;
@@ -93,10 +92,6 @@
   border-bottom: 1px solid var(--ink);
 }
 .work {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 33%;
-  grid-template-rows: auto 1fr;
-  gap: 22px 6%;
   padding: 54px 0 48px;
   border-bottom: 1px solid #d5d2ca;
 }
@@ -113,54 +108,30 @@
 .byline-self { color: var(--pb-accent); font-weight: 700; white-space: nowrap; }
 .byline sup { line-height: 0; }
 .work small { display: block; margin-top: 6px; color: #625b54; }
-.work-abstract { grid-column: 1; }
-.work-abstract p { font-size: 17px; line-height: 1.62; margin: 0; text-wrap: pretty; }
-.work-abstract button {
-  padding: 10px 0; margin-top: 6px; display: inline-flex; align-items: center; gap: 5px;
-  font-size: 15px; font-weight: 550; color: var(--pb-accent);
-}
-.work-abstract button:hover { color: var(--vermilion); }
-#packages .work { padding: 34px 0 28px; gap: 14px 6%; }
-#packages h3 { font-size: 28px; margin: 0; }
-#packages .venue { float: right; margin-left: 16px; }
-#packages .byline { margin-top: 6px; }
-#packages .work-plate { width: min(100%,220px); }
+.work-description { display: flow-root; margin-top: 24px; }
+.work-description > p { font-size: 17px; line-height: 1.62; margin: 0; }
 .work-plate {
-  position: relative;
-  grid-area: 1 / 2 / 3 / 3;
-  place-self: center;
-  margin: 0;
-  width: min(100%,320px);
-  aspect-ratio: 1 / 1.09;
-  box-sizing: content-box;
-  display: grid;
-  place-items: center;
-  padding-bottom: 42px;
+  float: left;
+  width: 50%;
+  margin: 0 32px 10px 0;
+  mix-blend-mode: multiply;
 }
-.preview-art {
-  width: 100%;
-  pointer-events: none;
-}
-.work-plate { grid-template-columns: minmax(0, 1fr); }
-.preview-art object { display: block; width: 100%; aspect-ratio: 1; }
-.work-plate .pb-media-controls { right: 10px; bottom: 8px; }
-.preview-art .pm-packed-video { position: relative; }
-.preview-art .landing-video > video,
-.preview-art .pm-packed-video > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.preview-art .pm-packed-video > video { opacity: 0; }
-.preview-art .pm-packed-video:has(canvas[data-ready]) img { visibility: hidden; }
+.work-plate[data-work="pylba"] { width: min(30%, 260px); }
+.work-plate[data-work="neuraljaxlib"] { width: 58%; }
+.work-plate[data-work="cooperation"] { width: 56%; }
+.work-plate:empty { aspect-ratio: 2 / 1; }
 .journal footer { margin-block: 70px 30px; font-size: 14px; }
 .journal footer a { padding: 10px; }
 
 .journal-reading { max-width: 950px; margin: 25px auto 0; padding-bottom: 32px; }
-.reading-actions { margin-bottom: 35px; color: var(--vermilion); }
+.reading-actions { margin-bottom: 35px; color: var(--pb-accent); }
 .reading-actions a { gap: 12px; }
 .reading-actions button { display: none; color: inherit; padding: 10px; }
 .journal-reading h2 { font: 480 52px/1.06 var(--display); margin: 0 0 22px; outline: none; text-wrap: pretty; }
 .journal-reading :is(.pb-authors,.pb-blurb p,.pb-illustrated-abstract) { font-size: 19px; line-height: 1.55; }
 .journal-reading .pb-project-links { font-size: 17px; margin-block: 22px 36px; }
 .journal-reading .pb-project-links a { text-decoration: none; }
-.journal-reading .pb-project-links svg { color: var(--vermilion); }
+.journal-reading .pb-project-links svg { color: var(--pb-accent); }
 .journal-reading .pb-blurb { text-align: left; }
 .journal-reading .pb-project { animation: paper-in .42s ease-out; }
 @keyframes paper-in { from { transform: translateX(18px); opacity: 0; } }
@@ -169,6 +140,10 @@
   .introduction { min-height: 540px; }
   .intro-text h1 { font-size: 112px; }
   .intro-text p { font-size: 18px; max-width: 545px; }
+}
+@media (max-width: 1280px) {
+  .contacts { gap: 0 12px; }
+  .contacts a { font-size: 14px; }
 }
 @media (max-width: 1220px) {
   .intro-text h1 { font-size: 85px; }
@@ -182,7 +157,6 @@
   .introduction { min-height: 440px; }
   .neural-print { width: 56%; }
   .work h3 { font-size: 29px; }
-  .work { column-gap: 4%; }
   .contacts { gap: 0 17px; }
   .contacts a { font-size: 14px; }
 }
@@ -193,7 +167,7 @@
   .contacts { gap: 0 12px; }
   .contacts a { font-size: 14px; }
   .work-index h2 { font-size: 36px; }
-  .byline, .work-abstract p { font-size: 16px; }
+  .byline, .work-description > p { font-size: 16px; }
   .reading-actions button { display: grid; }
   .journal-reading h2 { font-size: 38px; }
   .journal-reading :is(.pb-authors,.pb-blurb p,.pb-illustrated-abstract) { font-size: 17px; }
@@ -215,11 +189,10 @@
   .contacts { margin-top: 10px; gap: 0 14px; }
   .work-index h2 { font-size: 31px; padding-bottom: 12px; }
   .work-index + .work-index { margin-top: 18px; }
-  .work { display: flex; flex-direction: column; gap: 16px; padding: 32px 0 26px; }
+  .work { padding: 32px 0 26px; }
   .work h3 { font-size: 27px; overflow-wrap: anywhere; margin: 18px 0 10px; }
-  .work-plate { width: min(80%,260px); }
-  #packages .work-plate { width: min(65%,190px); }
-  #packages h3 { font-size: 24px; }
+  .work-plate[data-work] { width: 100%; float: none; margin: 0 auto 18px; }
+  .work-plate[data-work="pylba"] { max-width: 260px; }
   .journal .venue-logo { width: 108px; }
   .journal .venue-logo[alt="NeurIPS"] { width: 134px; }
   .journal-reading { margin-top: 10px; }

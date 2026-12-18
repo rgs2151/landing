@@ -6,6 +6,7 @@ export const profile = {
   name: 'Rudramani Singha',
   photo: '/images/hero.jpg',
   email: 'rgs2151@columbia.edu',
+  scholar: 'https://scholar.google.com/citations?user=nN4ARxkAAAAJ&hl=en',
   github: 'https://github.com/rgs2151',
   githubLabel: 'github.com/rgs2151',
   linkedin: 'https://www.linkedin.com/in/rudramanisingha/',
@@ -82,6 +83,7 @@ export const neuralFieldManifold = {
   venue: 'NeurIPS',
   venueLogo: '/assets/logos/neurips-symbol.svg',
   authors: ['Kasra Fallah', 'Haoyu Novak Chen', 'Rudramani Singha', 'Eunji Kong', 'Gergely Turi', 'Attila Losonczy', 'Erfan Zabeh'],
+  equalContribution: ['Kasra Fallah', 'Haoyu Novak Chen', 'Rudramani Singha'],
   reference: 'design/references/papers/neural-field-manifold.pdf',
   blurb: neuralFieldManifoldBlurb.trim(),
 };

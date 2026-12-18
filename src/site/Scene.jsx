@@ -67,7 +67,7 @@ function Navigation({ selected, open, hover, tools, labels, omitAccepted, touch 
   </nav>;
 }
 
-function NatureVideo() {
+export function NatureVideo() {
   const host = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [enabled, setEnabled] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);

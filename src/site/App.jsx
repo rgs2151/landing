@@ -1,13 +1,14 @@
 import { lazy, Suspense, useLayoutEffect, useState } from 'react';
-import { ArrowLeft, ArrowUp, ArrowUpRight, Minus, Plus, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, ArrowUp, ArrowUpRight, ZoomIn, ZoomOut } from 'lucide-react';
 import { pylba } from '../content/pylba';
 import { neuraljaxlib, neuraljaxlibRevision } from '../content/neuraljaxlib';
 import { biography as person, projects } from '../content/site';
-import WorkPreview from './WorkPreview';
+import Splash from './WorkPreview';
 import './styles.css';
 import './journal.css';
 
 const Project = lazy(() => import('./JournalProject'));
+const Figure = lazy(() => import('./JournalProject').then(module => ({ default: module.ProjectFigure })));
 const previewTools = [
   { ...neuraljaxlib, navigationTitle: neuraljaxlib.title, blurb: neuraljaxlibRevision.abstract },
   { ...pylba, navigationTitle: 'pyLBA: Linear Ballistic Accumulators' },
@@ -28,30 +29,18 @@ function Masthead() {
 function Introduction() {
   const [first,last] = person.name.split(' ');
   return <section className="introduction" aria-labelledby="name">
-    <WorkPreview splash />
+    <Splash />
     <div className="intro-text">
       <h1 id="name">{first}<br />{last} <img src={person.photo} alt="" /></h1>
       <p>{person.role} <a href={person.institutionUrl}>{person.institution}</a>{person.affiliation} {person.statement}</p>
       <div className="contacts">
         <a href={`mailto:${person.email}`}>{person.email}<ArrowUpRight /></a>
+        <a href={person.scholar}>Google Scholar<ArrowUpRight /></a>
         <a href={person.github}>GitHub<ArrowUpRight /></a>
         <a href={person.linkedin}>LinkedIn<ArrowUpRight /></a>
       </div>
     </div>
   </section>;
-}
-
-function Abstract({ work }) {
-  const [expanded, setExpanded] = useState(false);
-  const opening = work.blurb.split(/(?<=[.?])\s+/).slice(0,2).join(' ');
-  return <div className="work-abstract">
-    <p id={`abstract-${work.id}`}>{expanded ? work.blurb : opening}</p>
-    <button type="button" aria-expanded={expanded} aria-controls={`abstract-${work.id}`}
-      onClick={() => setExpanded(!expanded)}>
-      {expanded ? <Minus size={16} /> : <Plus size={16} />}
-      {expanded ? 'Show less' : work.venue ? 'Full abstract' : 'More details'}
-    </button>
-  </div>;
 }
 
 function Index({ id, title, items }) {
@@ -72,8 +61,12 @@ function Index({ id, title, items }) {
         </p>
         {work.equalContribution && <small>* Equal contribution</small>}
       </header>
-      <WorkPreview work={work} />
-      <Abstract work={work} />
+      <div className="work-description">
+        <figure className="work-plate" data-work={work.id} aria-label={work.title}>
+          <Suspense fallback={null}><Figure id={work.id} /></Suspense>
+        </figure>
+        <p>{work.blurb}</p>
+      </div>
     </article>)}
   </section>;
 }
