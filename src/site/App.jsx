@@ -7,8 +7,8 @@ import ProjectTitle from '../shared/ProjectTitle';
 import './styles.css';
 import './journal.css';
 
-const Splash = lazy(() => import('./WorkPreview'));
-const sky = !['original', 'field', 'fold'].includes(new URLSearchParams(location.search).get('splash'));
+const previous = ['original', 'field', 'fold'].includes(new URLSearchParams(location.search).get('splash'));
+const Splash = lazy(() => previous ? import('./WorkPreview') : import('./School'));
 const Project = lazy(() => import('./JournalProject'));
 const Figure = lazy(() => import('./JournalProject').then(module => ({ default: module.ProjectFigure })));
 const previewTools = [
@@ -31,12 +31,9 @@ function Masthead() {
 function Introduction() {
   const [first,last] = person.name.split(' ');
   return <section className="introduction" aria-labelledby="name">
-    {sky ? <>
-      <div className="summer-sky" aria-hidden="true" />
-      <img className="intro-portrait" src={person.photo} alt={person.name} />
-    </> : <Suspense fallback={null}><Splash /></Suspense>}
+    <Suspense fallback={<div className="neural-print" />}><Splash /></Suspense>
     <div className="intro-text">
-      <h1 id="name">{first}<br />{last}{!sky && <> <img src={person.photo} alt="" /></>}</h1>
+      <h1 id="name">{first}<br />{last} <img src={person.photo} alt="" /></h1>
       <p>{person.role} <a href={person.institutionUrl}>{person.institution}</a>{person.affiliation} {person.statement}</p>
       <div className="contacts">
         <a href={`mailto:${person.email}`}>{person.email}<ArrowUpRight /></a>
@@ -113,7 +110,7 @@ export default function App() {
     }
     previousProject.current = current;
   }, [hash, current]);
-  return <div className="site journal" id="about" data-sky={sky && !current || undefined}>
+  return <div className="site journal" id="about">
     <Masthead />
     <main>
       {current ? <Reading key={current.id} work={current} /> : <>
